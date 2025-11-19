@@ -16,6 +16,39 @@
 
 <script  src="./script.js">
   //Your code goes here
+	const video = document.querySelector("video");
+const speed = document.querySelector(".speed");
+const speedBar = document.querySelector(".speed-bar");
+
+let isDown = false;
+
+speed.addEventListener("mousedown", () => (isDown = true));
+speed.addEventListener("mouseup", () => (isDown = false));
+speed.addEventListener("mouseleave", () => (isDown = false));
+
+speed.addEventListener("mousemove", function (e) {
+  if (!isDown) return;
+
+  const height = this.offsetHeight;
+  const y = e.offsetY;
+
+  // Clamp 0 → 1
+  const percent = Math.min(Math.max(y / height, 0), 1);
+
+  // Allowed speed range
+  const min = 0.4;
+  const max = 4;
+
+  const playbackRate = percent * (max - min) + min;
+
+  // Update video
+  video.playbackRate = playbackRate;
+
+  // Update UI bar
+  speedBar.style.height = Math.round(percent * 100) + "%";
+  speedBar.textContent = playbackRate.toFixed(2) + "×";
+});
+
 </script>
 </body>
 </html>
